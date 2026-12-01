@@ -16,6 +16,7 @@ public class Car{
     double moved;
     double startX;
     double startY;
+    boolean section1;
     boolean section2;
     boolean section3;
     boolean completed;
@@ -93,15 +94,21 @@ public class Car{
         double[] ans = calculate(t);
         doAll(ans[0],1-2*ans[1],ans[2]);
         //System.out.println(t.section(x,y));
+        if(y>startY && section1){
+            completed = true;
+        }
+        if(t.section(x,y) == 1 && section3){
+            section1 = true;
+        }
         if(t.section(x,y) == 2){
+            
             section2 =true;
         }
         if(t.section(x,y) == 3 && section2){
             section3 = true;
         }
-        if(section3 && startY == y){
-            completed = true;
-        }
+        
+        
         if(completed){
             System.out.println("did it");
         }
@@ -138,8 +145,10 @@ public class Car{
         return -1;
     }
     public void reset(){
+        section1 = false;
         section2 = false;
         section3 = false;
+        completed = false;
         x = startX;
         y = startY;
         angle =Math.PI/2;

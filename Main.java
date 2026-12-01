@@ -9,7 +9,7 @@ public class Main{
         for(int i = 0;i<100;i++){
             cs.add(new Car(t.startX,t.startY));
         }
-        for(int i = 0;i<10;i++){
+        for(int i = 0;i<100;i++){
             int ti = 0;
             Car good = null;
             while(!cs.isEmpty()){
@@ -50,10 +50,13 @@ public class Main{
                     bes = dead.get(j).moved(t);
                 }
             }
-            Car best = dead.get(b);
+            Car best = null;
             if(good != null){
                 best = good;
+                break;
             }
+            best = dead.get(b);
+            
             dead.clear();
             //for(int j = 0;j<10;j++){
             //    cs.add(new Car(t.startX,t.startY));
@@ -87,7 +90,9 @@ public class Main{
         }
         //Car c = new Car(t.startX,t.startY);
         Drawer d = new Drawer(t);
+        //Drawer d2 = new Drawer(new Track(500,500,50));
         d.addAllCars(cs);
+        //d2.addAllCars(cs);
         //for(int i = 0;i<100;i++){
         //   d.addCar(new Car(t.startX,t.startY));
         //}

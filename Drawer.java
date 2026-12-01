@@ -95,6 +95,7 @@ public class Drawer extends JPanel implements ActionListener{
 
     public void actionPerformed(ActionEvent e){
         ti++;
+        Car good = null;
         if(cars.isEmpty() && !dead.isEmpty()){
             ti=0;
             int b = 0;
@@ -118,9 +119,12 @@ public class Drawer extends JPanel implements ActionListener{
         }
         else{
             for(Car c : cars){
-                c.doAll(t);
+                if(c.doAll(t)){
+                    good = c;
+                    break;
+                }
             }
-            
+            if(good == null){
             for(int i = 0;i<cars.size();i++){
                 if(ti > 50 && cars.get(i).moved<100){
                     cars.get(i).crashed = true;
@@ -134,6 +138,12 @@ public class Drawer extends JPanel implements ActionListener{
                     cars.remove(i--);
                 }
             }
+        }
+        else{
+            dead.clear();
+            dead.add(good);
+            cars.clear();
+        }
         }
         repaint();
     }
