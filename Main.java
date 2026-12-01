@@ -9,12 +9,22 @@ public class Main{
         for(int i = 0;i<100;i++){
             cs.add(new Car(t.startX,t.startY));
         }
-        for(int i = 0;i<0;i++){
+        for(int i = 0;i<10;i++){
             int ti = 0;
+            Car good = null;
             while(!cs.isEmpty()){
                 ti++;
+                
                 for(Car c : cs){
-                    c.doAll(t);
+                    if(c.doAll(t)){
+                        good = c;
+                    }
+                    if(good!= null){
+                        break;
+                    }
+                }
+                if(good!=null){
+                    break;
                 }
                 for(int j = 0;j<cs.size();j++){
                     if(ti > 50 && cs.get(j).moved<100){
@@ -30,6 +40,7 @@ public class Main{
                     }
                     
                 }
+            
             }
             int b = 0;
             double bes = 0;
@@ -40,6 +51,9 @@ public class Main{
                 }
             }
             Car best = dead.get(b);
+            if(good != null){
+                best = good;
+            }
             dead.clear();
             //for(int j = 0;j<10;j++){
             //    cs.add(new Car(t.startX,t.startY));

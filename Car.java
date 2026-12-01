@@ -16,6 +16,9 @@ public class Car{
     double moved;
     double startX;
     double startY;
+    boolean section2;
+    boolean section3;
+    boolean completed;
     public Car(double x, double y,double angle,double speed,double maxSpeed,double acc,double maxAcc,double turnSpeed,double width,double height,double friction,double breek){
         this.x = x;
         this.y = y;
@@ -86,10 +89,25 @@ public class Car{
         inputs[7] = Math.cos(angle);
         return n.calculate(inputs);
     }
-    public void doAll(Track t){
+    public boolean doAll(Track t){
         double[] ans = calculate(t);
         doAll(ans[0],1-2*ans[1],ans[2]);
+        //System.out.println(t.section(x,y));
+        if(t.section(x,y) == 2){
+            section2 =true;
+        }
+        if(t.section(x,y) == 3 && section2){
+            section3 = true;
+        }
+        if(section3 && startY == y){
+            completed = true;
+        }
+        if(completed){
+            System.out.println("did it");
+        }
         crashed = t.hasCrashed(this);
+        
+        return completed;
     }
     public void setNet(NeuralNetwork n){
         this.n = n.clone();
@@ -101,6 +119,9 @@ public class Car{
         n.mutate(change,rate);
     }
     public double moved(Track t){
+        if(completed){
+            //return 1000000;
+        }
         int s = t.section(x,y);
         if(s == 1){
             return y- startY;
@@ -117,6 +138,8 @@ public class Car{
         return -1;
     }
     public void reset(){
+        section2 = false;
+        section3 = false;
         x = startX;
         y = startY;
         angle =Math.PI/2;
